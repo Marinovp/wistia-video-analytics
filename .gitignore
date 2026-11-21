@@ -1,0 +1,21 @@
+# secrets - NEVER commit these
+.env
+*.pem
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# local data lake and samples (can contain visitor IPs)
+data/
+
+# editors / OS
+.DS_Store
+.vscode/
+.idea/
+
+# this learning page is yours, not part of the pipeline (remove the line to commit it)
+tutorial.html
