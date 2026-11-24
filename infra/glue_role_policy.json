@@ -1,0 +1,47 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "ListTheBucket",
+            "Effect": "Allow",
+            "Action": [
+                "s3:ListBucket",
+                "s3:GetBucketLocation"
+            ],
+            "Resource": "arn:aws:s3:::mvsaquezdataengacademy/data_lake/inbound/wistia_api"
+        },
+        {
+            "Sid": "ReadWriteDataFolders",
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject",
+                "s3:PutObject",
+                "s3:DeleteObject"
+            ],
+            "Resource": [
+                "arn:aws:s3:::mvsaquezdataengacademy/data_lake/inbound/wistia_api/raw/*",
+                "arn:aws:s3:::mvsaquezdataengacademy/data_lake/inbound/wistia_api/state/*",
+                "arn:aws:s3:::mvsaquezdataengacademy/data_lake/inbound/wistia_api/processed/*"
+            ]
+        },
+        {
+            "Sid": "ReadScriptsAndConfig",
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject"
+            ],
+            "Resource": [
+                "arn:aws:s3:::mvsaquezdataengacademy/data_lake/inbound/wistia_api/scripts/*",
+                "arn:aws:s3:::mvsaquezdataengacademy/data_lake/inbound/wistia_api/config/*"
+            ]
+        },
+        {
+            "Sid": "ReadWistiaToken",
+            "Effect": "Allow",
+            "Action": [
+                "secretsmanager:GetSecretValue"
+            ],
+            "Resource": "arn:aws:secretsmanager:us-west-1:884747583198:secret:wistia/api_token-*"
+        }
+    ]
+}
