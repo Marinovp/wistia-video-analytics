@@ -1,0 +1,17 @@
+{
+    "Name": "wistia-ingest",
+    "Description": "Pull Wistia data incrementally and land it in s3://mvsaquezdataengacademy/data_lake/inbound/wistia_api/raw/",
+    "Role": "GlueWistiaRole",
+    "Command": {
+        "Name": "pythonshell",
+        "PythonVersion": "3.9",
+        "ScriptLocation": "s3://mvsaquezdataengacademy/data_lake/inbound/wistia_api/scripts/ingest.py"
+    },
+    "MaxCapacity": 0.0625,
+    "Timeout": 20,
+    "MaxRetries": 1,
+    "DefaultArguments": {
+        "library-set": "analytics",
+        "--bucket": "mvsaquezdataengacademy"
+    }
+}
