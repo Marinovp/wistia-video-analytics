@@ -8,7 +8,7 @@
                 "s3:ListBucket",
                 "s3:GetBucketLocation"
             ],
-            "Resource": "arn:aws:s3:::mvsaquezdataengacademy/data_lake/inbound/wistia_api"
+            "Resource": "arn:aws:s3:::mvsaquezdataengacademy"
         },
         {
             "Sid": "ReadWriteDataFolders",
