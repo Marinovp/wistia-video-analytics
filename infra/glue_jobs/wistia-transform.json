@@ -1,0 +1,21 @@
+{
+    "Name": "wistia-transform",
+    "Description": "PySpark: raw JSON -> dim_media, dim_visitor, fact_media_engagement (Parquet)",
+    "Role": "GlueWistiaRole",
+    "GlueVersion": "5.0",
+    "WorkerType": "G.1X",
+    "NumberOfWorkers": 2,
+    "Timeout": 30,
+    "MaxRetries": 0,
+    "Command": {
+        "Name": "glueetl",
+        "PythonVersion": "3",
+        "ScriptLocation": "s3://mvsaquezdataengacademy/data_lake/inbound/wistia_api/scripts/transform.py"
+    },
+    "DefaultArguments": {
+        "--job-language": "python",
+        "--raw": "s3://mvsaquezdataengacademy/data_lake/inbound/wistia_api/raw",
+        "--out": "s3://mvsaquezdataengacademy/data_lake/inbound/wistia_api/processed",
+        "--channels": "s3://mvsaquezdataengacademy/data_lake/inbound/wistia_api/config/media_channels.csv"
+    }
+}
