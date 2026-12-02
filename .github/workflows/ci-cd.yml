@@ -1,0 +1,47 @@
+# One workflow for CI and CD.
+#   On a pull request: lint + tests (CI). A red X means: don't merge.
+#   On a push to main: lint + tests again, then upload the scripts to S3 (CD).
+#   The Glue jobs read their script from S3, so the next run uses the new code.
+name: CI/CD
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  id-token: write   # needed for OIDC: GitHub logs in to AWS without stored keys
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"   # the oldest Python we run on (Glue Python Shell)
+          cache: pip
+      - uses: actions/setup-java@v4   # PySpark needs Java
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check src tests
+      - run: pytest -v
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push'   # only after a merge to main, never on a PR
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Upload scripts and config to S3
+        run: |
+          aws s3 cp src/ingest.py "s3://${{ vars.S3_BUCKET }}/scripts/ingest.py"
+          aws s3 cp src/transform.py "s3://${{ vars.S3_BUCKET }}/scripts/transform.py"
+          aws s3 cp config/media_channels.csv "s3://${{ vars.S3_BUCKET }}/config/media_channels.csv"
